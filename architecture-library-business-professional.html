@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<meta name="description" content="Architecture diagrams and technical design notes by Prasad Bolem — AWS, Google Cloud, OCI, DevOps and DevSecOps.">
+<meta name="theme-color" content="#08111f">
+<title>Architecture Library | Prasad Bolem</title>
+<style>
+:root{--bg:#07111f;--line:#2b405b;--cyan:#79dce9;--green:#8be3c0;--text:#f3f7fc;--muted:#b2c2d5;--max:1120px}
+*{box-sizing:border-box}html{scroll-behavior:smooth}body{margin:0;background:radial-gradient(ellipse at 78% 0%,rgba(49,111,143,.22),transparent 34rem),var(--bg);color:var(--text);font:16px/1.7 Inter,system-ui,-apple-system,"Segoe UI",sans-serif}
+a{color:inherit;text-decoration:none}.wrap{width:min(var(--max),calc(100% - 48px));margin:auto}
+header{position:sticky;top:0;background:rgba(7,17,31,.9);backdrop-filter:blur(14px);border-bottom:1px solid var(--line);z-index:5}
+nav{min-height:72px;display:flex;align-items:center;justify-content:space-between;gap:18px}.brand{font-size:1.2rem;font-weight:850}.brand span{color:var(--cyan)}.navlinks{display:flex;gap:20px;color:var(--muted);font-size:.92rem}
+.hero{padding:85px 0 55px}.kicker{font-size:.76rem;letter-spacing:2px;text-transform:uppercase;color:var(--green);font-weight:800}
+h1{font-size:clamp(2.4rem,6vw,4.2rem);line-height:1.08;letter-spacing:-2px;margin:12px 0 18px}h1 span{color:var(--cyan)}
+.lead,.card p{color:var(--muted);max-width:780px}.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;padding:12px 0 70px}
+.card{border:1px solid var(--line);border-radius:17px;padding:24px;background:linear-gradient(150deg,rgba(20,40,64,.97),rgba(10,25,43,.99))}
+.card h2{font-size:1.2rem;margin:0 0 7px}.card p{margin:0 0 14px}
+.placeholder{min-height:190px;border:1px dashed #58718c;border-radius:12px;background:rgba(255,255,255,.025);display:grid;place-items:center;text-align:center;padding:20px;color:var(--muted)}
+.placeholder strong{display:block;color:var(--cyan);font-size:1rem;margin-bottom:6px}
+.diagram{border:1px solid var(--line);border-radius:13px;padding:18px 14px;margin:18px 0 12px;background:rgba(3,12,24,.55);overflow:hidden}
+.flow{display:flex;align-items:center;justify-content:center;gap:9px;flex-wrap:wrap}
+.node{display:block;min-width:130px;max-width:190px;padding:11px 13px;border:1px solid #45617f;border-radius:10px;background:#10253d;text-align:center;font-weight:750;font-size:.86rem;line-height:1.35}
+.node small{display:inline-block;margin-top:4px;color:var(--muted);font-size:.72rem;font-weight:500}
+.node.accent{border-color:var(--cyan);background:rgba(54,139,158,.16);color:var(--cyan)}
+.flow b{color:var(--green);font-size:1.2rem}
+.down{text-align:center;color:var(--green);font-size:1.25rem;line-height:1.8}
+.note{font-size:.78rem!important;color:#8fa5bd!important}
+
+.meta{font-size:.78rem;color:var(--green);font-weight:800;letter-spacing:1.3px;text-transform:uppercase;margin-bottom:8px}
+.back{display:inline-block;border:1px solid var(--line);border-radius:8px;padding:10px 15px;margin-top:22px;font-weight:700}.back:hover{border-color:var(--cyan)}
+footer{border-top:1px solid var(--line);padding:25px 0 35px;color:var(--muted);font-size:.86rem}
+@media(max-width:650px){.wrap{width:min(100% - 32px,var(--max))}.grid{grid-template-columns:1fr}.navlinks{gap:12px;font-size:.85rem}.hero{padding:65px 0 40px}}
+</style>
+
+<style id="premium-enterprise-refresh">
+:root{--bg:#0b111b;--line:#263447;--cyan:#80c9dc;--green:#9bd8bf;--text:#edf2f8;--muted:#aab6c5;--max:1120px}
+body{background:var(--bg);color:var(--text);line-height:1.7}
+.wrap{width:min(var(--max),calc(100% - 56px))}
+header{background:rgba(11,17,27,.96);border-bottom:1px solid var(--line)}
+nav{min-height:70px}
+.brand{font-size:1.08rem;letter-spacing:.04em}
+.navlinks{gap:22px;font-size:.88rem}
+.hero{padding:76px 0 48px}
+.kicker,.meta{color:var(--cyan);font-size:.72rem;letter-spacing:1.7px}
+h1{font-size:clamp(2.3rem,4.8vw,3.8rem);line-height:1.12;letter-spacing:-1.5px;font-weight:750}
+h1 span{color:#a9c6ee}
+.lead,.card p{color:var(--muted)}
+.grid{gap:16px}
+.card{padding:22px;border-radius:10px;background:var(--panel,#111b29);border:1px solid var(--line);box-shadow:none}
+.diagram{background:#0d1622;border-color:#2a3a4f;border-radius:9px}
+.node{background:#142235;border-color:#3a506a;border-radius:7px}
+.node.accent{background:#142b37;border-color:var(--cyan);color:var(--cyan)}
+.back{border-radius:7px;border-color:#53647a}
+.back:hover{border-color:var(--cyan)}
+@media(max-width:650px){.wrap{width:min(100% - 32px,var(--max))}.navlinks{gap:12px;font-size:.82rem}.hero{padding:60px 0 38px}}
+</style>
+
+
+<style id="executive-business-refresh">
+:root{--bg:#f3f6f8;--panel:#fff;--line:#dce3e9;--text:#172638;--muted:#5c6b7b;--cyan:#176b78;--green:#176b78}
+body{background:#f3f6f8!important;color:#172638!important;font-family:Inter,"Segoe UI",Arial,sans-serif!important}
+header{background:rgba(255,255,255,.96)!important;border-bottom:1px solid #dce3e9!important;box-shadow:0 2px 12px rgba(20,39,58,.045)}
+.brand,h1,h2,h3{color:#172638!important}
+.navlinks,.lead,.card p{color:#5c6b7b!important}
+.kicker,.meta{color:#176b78!important}
+h1 span{color:#245b78!important}
+.card{background:#fff!important;border:1px solid #dfe6eb!important;box-shadow:0 5px 18px rgba(22,42,61,.045)!important}
+.diagram{background:#f8fafb!important;border-color:#d5dfe6!important}
+.node{background:#fff!important;border-color:#c7d4dc!important;color:#24384b!important}
+.node.accent{background:#edf5f6!important;border-color:#176b78!important;color:#176b78!important}
+.back{color:#173d56!important;border-color:#bdcbd5!important}
+</style>
+
+</head>
+<body>
+<header><nav class="wrap"><a class="brand" href="index.html">PB<span>.</span></a><div class="navlinks"><a href="index.html#about">About</a><a href="index.html#projects">Projects</a><a href="architecture-library.html">Architecture</a><a href="index.html#contact">Contact</a></div></nav></header>
+<main class="wrap">
+  <section class="hero">
+    <div class="kicker">Technical design library</div>
+    <h1>Architecture <span>diagrams.</span></h1>
+    <p class="lead">A dedicated space for cloud architectures, security flows, CI/CD designs and platform engineering diagrams. Diagrams will be added here as they are documented and approved for public sharing.</p>
+    <a class="back" href="index.html">← Back to portfolio</a>
+  </section>
+  <section class="grid" aria-label="Architecture diagrams">
+    <article class="card">
+      <div class="meta">AWS · Event-driven security</div>
+      <h2>S3 malware detection &amp; alerting</h2>
+      <p>Object uploads initiate an event-driven security workflow. Findings are observed and routed to operational monitoring and notifications.</p>
+      <div class="diagram" role="img" aria-label="S3 upload flows through EventBridge to Lambda and GuardDuty Malware Protection for S3, with findings sent to Datadog and Microsoft Teams">
+        <div class="flow"><span class="node">Amazon S3<br><small>Object upload</small></span><b>→</b><span class="node">Amazon EventBridge<br><small>Event rule</small></span><b>→</b><span class="node">AWS Lambda<br><small>Python processing</small></span></div>
+        <div class="down">↓</div>
+        <div class="flow"><span class="node accent">GuardDuty Malware Protection<br><small>Scan &amp; findings</small></span></div>
+        <div class="down">↓</div>
+        <div class="flow"><span class="node">Datadog<br><small>Monitoring</small></span><span class="node">Microsoft Teams<br><small>Notifications</small></span></div>
+      </div>
+      <p class="note">Conceptual view based on the described implementation; service-level details can vary by deployment.</p>
+    </article>
+
+    <article class="card">
+      <div class="meta">GCP · Container security</div>
+      <h2>Vulnerability scanning &amp; Jira remediation</h2>
+      <p>Container vulnerability data is collected across cloud projects, correlated with Jira work items and used to support remediation and closure validation.</p>
+      <div class="diagram" role="img" aria-label="Container registries across GCP projects feed vulnerability extraction and analysis, then Jira matching and remediation validation">
+        <div class="flow"><span class="node">GCP projects<br><small>Artifact Registry / GCR</small></span><b>→</b><span class="node">Vulnerability data<br><small>CVEs &amp; image metadata</small></span></div>
+        <div class="down">↓</div>
+        <div class="flow"><span class="node accent">Python automation<br><small>Extract · analyze · correlate</small></span></div>
+        <div class="down">↓</div>
+        <div class="flow"><span class="node">Jira<br><small>Match &amp; update tickets</small></span><b>→</b><span class="node">Validation<br><small>Owner review / closure</small></span></div>
+      </div>
+      <p class="note">The workflow is designed to validate remediation status before tickets are closed.</p>
+    </article>
+
+    <article class="card">
+      <div class="meta">GitHub · CI/CD security</div>
+      <h2>Reusable GitHub Actions security workflow</h2>
+      <p>Standardized organization and repository configuration feeds shared workflows that run security checks during the development lifecycle.</p>
+      <div class="diagram" role="img" aria-label="GitHub organizations and repositories use standardized security configuration and shared workflows, then scan results flow to DefectDojo and Jira">
+        <div class="flow"><span class="node">GitHub organizations<br><small>Repositories</small></span><b>→</b><span class="node">Standard security files<br><small>Reusable configuration</small></span></div>
+        <div class="down">↓</div>
+        <div class="flow"><span class="node accent">Shared GitHub Actions<br><small>Build &amp; security checks</small></span></div>
+        <div class="down">↓</div>
+        <div class="flow"><span class="node">DefectDojo<br><small>Findings management</small></span><b>→</b><span class="node">Jira<br><small>Tracking &amp; remediation</small></span></div>
+      </div>
+      <p class="note">Pipeline controls can prevent progression when configured security checks fail.</p>
+    </article>
+
+    <article class="card">
+      <div class="meta">OCI · Cloud security</div>
+      <h2>OCI vulnerability scanning coverage</h2>
+      <p>Compartment-level IAM and vulnerability scanning configuration provide centralized coverage for container image repositories and findings.</p>
+      <div class="diagram" role="img" aria-label="OCI tenancy contains compartments and subcompartments with IAM policies, scan recipes and scan targets for OCIR repositories, with findings reviewed in Cloud Guard">
+        <div class="flow"><span class="node">OCI tenancy<br><small>Root compartment</small></span><b>→</b><span class="node">Compartments<br><small>Subcompartments</small></span></div>
+        <div class="down">↓</div>
+        <div class="flow"><span class="node accent">Vulnerability Scanning<br><small>Scan recipes &amp; targets</small></span></div>
+        <div class="down">↓</div>
+        <div class="flow"><span class="node">OCIR images<br><small>Container scan coverage</small></span><b>→</b><span class="node">Cloud Guard<br><small>Findings review</small></span></div>
+      </div>
+      <p class="note">Coverage and access are governed by the configured compartment hierarchy and IAM policies.</p>
+    </article>
+  </section>
+</main>
+<footer><div class="wrap">© <span id="year"></span> Prasad Bolem · Architecture library · <a href="mailto:prasadbolem598@gmail.com">Email</a> · <a href="https://github.com/bolemprasad" target="_blank" rel="noopener">GitHub</a></div></footer>
+<script>document.getElementById("year").textContent=new Date().getFullYear();</script>
+</body>
+</html>
